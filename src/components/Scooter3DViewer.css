@@ -1,0 +1,110 @@
+.scooter-configurator {
+    margin-top: 40px;
+    padding: 28px;
+    border: 1px solid #ffffff20;
+    border-radius: 20px;
+    background: #000;
+    color: #f6f6ef;
+  }
+  
+  .scooter-configurator-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .scooter-eyebrow {
+    color: #c9f36a;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+  
+  .scooter-configurator-heading h2 {
+    margin: 8px 0 0;
+  }
+  
+  .scooter-configurator-heading > span {
+    color: #aeb2a8;
+    font-size: 10px;
+  }
+  
+  .scooter-configurator-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 18px;
+  }
+  
+  .scooter-model {
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: radial-gradient(ellipse, #283029, #090b0a 75%);
+  }
+  
+  .model-hotspot {
+    padding: 8px 11px;
+    border: 1px solid #c9f36a;
+    border-radius: 18px;
+    background: #10130fe8;
+    color: white;
+    cursor: pointer;
+  }
+  
+  .scooter-controls {
+    padding: 20px;
+    border: 1px solid #ffffff20;
+    border-radius: 14px;
+    background: #141814;
+  }
+  
+  .scooter-color-options {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0 22px;
+  }
+  
+  .scooter-color-options button {
+    width: 30px;
+    height: 30px;
+    border: 2px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  
+  .scooter-color-options button:nth-child(1) { background: #176b56; }
+  .scooter-color-options button:nth-child(2) { background: #b52e32; }
+  .scooter-color-options button:nth-child(3) { background: #202321; }
+  
+  .scooter-control-button {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px solid #ffffff30;
+    border-radius: 22px;
+    background: #000;
+    color: white;
+    cursor: pointer;
+  }
+  
+  .scooter-control-button span {
+    color: #c9f36a;
+  }
+  
+  .scooter-control-note,
+  .scooter-message {
+    color: #aeb2a8;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  
+  @media (max-width: 760px) {
+    .scooter-configurator { padding: 18px; }
+    .scooter-configurator-heading { align-items: flex-start; flex-direction: column; }
+    .scooter-configurator-layout { grid-template-columns: 1fr; }
+    .scooter-model { height: 360px; }
+  }

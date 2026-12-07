@@ -1,0 +1,239 @@
+
+/* =================================
+   DESKTOP NAVBAR
+================================= */
+
+.ev-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 76px;
+  padding: 0 5%;
+
+  color: var(--text-color);
+  background: var(--navbar-bg);
+
+  border-bottom: 1px solid var(--border-color);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    background 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+/* LOGO */
+
+.ev-navbar__logo {
+  color: var(--ev-green);
+
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ev-navbar__logo span {
+  color: var(--text-color);
+  transition: color 0.4s ease;
+}
+
+/* NAVIGATION LINKS */
+
+.ev-navbar__links {
+  display: flex;
+  align-items: center;
+
+  gap: clamp(14px, 2.2vw, 32px);
+}
+
+.ev-navbar__links a {
+  color: var(--text-color);
+
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color 180ms ease;
+}
+
+.ev-navbar__links a:hover {
+  color: var(--ev-green);
+}
+
+/* HIDE HAMBURGER ON DESKTOP */
+
+.ev-navbar__toggle {
+  display: none;
+}
+
+
+/* =================================
+   TABLET AND MOBILE VIEW
+================================= */
+
+@media (max-width: 760px) {
+
+  .ev-navbar {
+    min-height: 68px;
+    padding: 0 5%;
+  }
+
+  /* HAMBURGER BUTTON */
+
+  .ev-navbar__toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 6px;
+
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    cursor: pointer;
+  }
+
+  .ev-navbar__toggle span {
+    width: 100%;
+    height: 2px;
+
+    background: var(--ev-green);
+    border-radius: 5px;
+
+    transition: all 250ms ease;
+  }
+
+  /* HAMBURGER ANIMATION */
+
+  .ev-navbar__toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .ev-navbar__toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .ev-navbar__toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* MOBILE NAVIGATION */
+
+  .ev-navbar__links {
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 0;
+
+    padding: 0 5%;
+
+    background: var(--navbar-bg);
+
+    border-bottom: 1px solid var(--border-color);
+
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+
+    transition:
+      max-height 350ms ease,
+      padding 350ms ease,
+      visibility 350ms ease,
+      background 0.4s ease;
+  }
+
+  /* OPEN MENU */
+
+  .ev-navbar__links.open {
+    max-height: 450px;
+
+    padding-top: 12px;
+    padding-bottom: 18px;
+
+    visibility: visible;
+  }
+
+  .ev-navbar__links a {
+    display: block;
+
+    padding: 15px 5px;
+
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ev-navbar__links a:last-child {
+    border-bottom: none;
+  }
+}
+
+
+/* =================================
+   SMALL MOBILE DEVICES
+================================= */
+
+@media (max-width: 420px) {
+
+  .ev-navbar {
+    padding: 0 16px;
+  }
+
+  .ev-navbar__logo {
+    font-size: 1.05rem;
+  }
+
+  .ev-navbar__toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ev-navbar__links {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .ev-navbar__links.open {
+    padding-top: 10px;
+    padding-bottom: 15px;
+  }
+}
+
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-navbar,
+  .ev-navbar__links,
+  .ev-navbar__links a,
+  .ev-navbar__toggle span {
+    transition: none;
+  }
+}

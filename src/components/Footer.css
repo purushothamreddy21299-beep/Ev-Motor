@@ -1,0 +1,463 @@
+
+/* ========================================
+   EV MOTORS FOOTER
+======================================== */
+
+.site-footer {
+  padding: 44px clamp(20px, 6vw, 84px) 22px;
+
+  background: var(--section-bg);
+  color: var(--text-color);
+
+  border-top: 1px solid var(--border-color);
+
+  transition:
+    background 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.site-footer__main {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+
+  gap: 32px;
+  align-items: start;
+
+  padding-bottom: 34px;
+}
+
+/* BRAND */
+
+.site-footer__brand {
+  color: var(--text-color);
+
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+
+  text-decoration: none;
+}
+
+.site-footer__brand span {
+  color: var(--ev-green);
+}
+
+.site-footer__identity > p {
+  margin: 12px 0 0;
+
+  color: var(--secondary-text);
+  font-size: 14px;
+}
+
+/* FOOTER NAVIGATION */
+
+.site-footer__links {
+  display: grid;
+  gap: 12px;
+}
+
+.site-footer__links a,
+.site-footer__contact a {
+  width: fit-content;
+
+  color: var(--secondary-text);
+
+  font-size: 13px;
+  text-decoration: none;
+
+  transition: color 160ms ease;
+}
+
+.site-footer__links a:hover,
+.site-footer__contact a:hover {
+  color: var(--ev-green);
+}
+
+/* CONTACT */
+
+.site-footer__contact {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+}
+
+.site-footer__contact > span {
+  margin-bottom: 3px;
+
+  color: var(--ev-green);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.site-footer__contact p {
+  margin: 0;
+
+  color: var(--secondary-text);
+  font-size: 13px;
+}
+
+/* FOOTER BOTTOM */
+
+.site-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding-top: 18px;
+
+  border-top: 1px solid var(--border-color);
+
+  color: var(--secondary-text);
+  font-size: 11px;
+}
+
+
+/* ========================================
+   FLOATING SOCIAL CONTACT WHEEL
+======================================== */
+
+.social-wheel {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+
+  z-index: 10000;
+}
+
+/* TOGGLE BUTTON */
+
+.social-wheel__toggle {
+  position: relative;
+
+  display: grid;
+
+  width: 62px;
+  height: 62px;
+
+  place-items: center;
+  overflow: visible;
+
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+
+  background: var(--ev-green);
+  color: #101310;
+
+  box-shadow: 0 10px 32px var(--shadow-color);
+
+  cursor: pointer;
+
+  transition:
+    transform 220ms ease,
+    background 220ms ease;
+}
+
+.social-wheel__toggle:hover {
+  transform: scale(1.06);
+}
+
+.social-wheel__toggle > svg {
+  position: relative;
+  z-index: 2;
+
+  width: 34px;
+  height: 34px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+
+  transition:
+    transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.social-wheel__toggle.is-open > svg {
+  transform: rotate(180deg);
+}
+
+/* SMOKE EFFECT */
+
+.wheel-smoke {
+  position: absolute;
+  z-index: 1;
+
+  left: -7px;
+  bottom: 8px;
+
+  width: 20px;
+  height: 20px;
+
+  border-radius: 50%;
+
+  background: var(--secondary-text);
+
+  filter: blur(7px);
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+.social-wheel__toggle.is-open .wheel-smoke {
+  animation: wheel-smoke-drift 900ms ease-out infinite;
+}
+
+
+/* ========================================
+   SOCIAL CONTACT PANEL
+======================================== */
+
+.social-wheel__panel {
+  position: absolute;
+
+  right: 0;
+  bottom: 78px;
+
+  width: min(350px, calc(100vw - 32px));
+
+  padding: 20px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+
+  background: var(--card-bg);
+  color: var(--text-color);
+
+  box-shadow: 0 22px 70px var(--shadow-color);
+
+  animation: social-wheel-enter 180ms ease both;
+
+  transition:
+    background 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+/* PANEL HEADING */
+
+.social-wheel__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.social-wheel__heading span {
+  color: var(--ev-green);
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.social-wheel__heading h2 {
+  margin: 6px 0 0;
+
+  color: var(--text-color);
+
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+
+/* CLOSE BUTTON */
+
+.social-wheel__close {
+  width: 32px;
+  height: 32px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+
+  background: var(--section-bg);
+  color: var(--text-color);
+
+  font-size: 22px;
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+
+/* ========================================
+   SOCIAL LINKS
+======================================== */
+
+.social-wheel__list {
+  display: grid;
+  gap: 7px;
+}
+
+.social-wheel__link {
+  display: flex;
+
+  min-height: 54px;
+
+  align-items: center;
+  gap: 12px;
+
+  padding: 8px 10px;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  color: var(--text-color);
+  text-decoration: none;
+
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.social-wheel__link:hover {
+  border-color: var(--ev-green);
+  background: var(--section-bg);
+}
+
+/* SOCIAL ICON */
+
+.social-wheel__icon {
+  display: grid;
+
+  width: 36px;
+  height: 36px;
+
+  flex: 0 0 36px;
+
+  place-items: center;
+
+  border-radius: 10px;
+
+  background: var(--section-bg);
+  color: var(--ev-green);
+}
+
+.social-wheel__icon svg {
+  width: 20px;
+  height: 20px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.social-wheel__icon .social-icon__filled,
+.social-wheel__icon .social-icon__dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* SOCIAL TEXT */
+
+.social-wheel__copy {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+}
+
+.social-wheel__copy strong {
+  color: var(--text-color);
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.social-wheel__copy small {
+  color: var(--secondary-text);
+  font-size: 11px;
+}
+
+.social-wheel__arrow {
+  color: var(--ev-green);
+  font-size: 16px;
+}
+
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes social-wheel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wheel-smoke-drift {
+  0% {
+    opacity: 0;
+    transform: translate(-2px, 4px) scale(0.5);
+  }
+
+  30% {
+    opacity: 0.65;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-24px, -22px) scale(1.8);
+  }
+}
+
+
+/* ========================================
+   TABLET AND MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+  .site-footer__main {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .site-footer__bottom {
+    flex-direction: column;
+  }
+
+  .social-wheel {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .social-wheel__toggle {
+    width: 56px;
+    height: 56px;
+  }
+
+  .social-wheel__panel {
+    bottom: 68px;
+    padding: 16px;
+  }
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .social-wheel__toggle,
+  .social-wheel__toggle > svg,
+  .social-wheel__link {
+    transition: none;
+  }
+
+  .social-wheel__toggle.is-open .wheel-smoke {
+    animation: none;
+  }
+}

@@ -1,0 +1,470 @@
+.ev-autos-page {
+  --autos-accent: #c6ff3d;
+  --autos-bg: #090c0a;
+  --autos-card: #131815;
+  --autos-text: #f4f6f1;
+  --autos-muted: #a7b0a5;
+
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--autos-bg);
+  color: var(--autos-text);
+}
+
+.ev-autos-page *,
+.ev-autos-page *::before,
+.ev-autos-page *::after {
+  box-sizing: border-box;
+}
+
+/* Hero video and copy */
+.ev-autos-page .ev-category-hero {
+  position: relative;
+  display: flex;
+  min-height: min(720px, 84vh);
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(28px, 7vw, 100px);
+  background: #080b09;
+}
+
+.ev-autos-page .ev-category-hero video {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ev-autos-page .ev-category-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 78%), rgb(0 0 0 / 12%)),
+    linear-gradient(0deg, rgb(0 0 0 / 35%), transparent 65%);
+  content: "";
+}
+
+.ev-autos-page .ev-category-hero__content {
+  max-width: 720px;
+}
+
+.ev-autos-page .ev-category-hero__content h1 {
+  max-width: 680px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+
+.ev-autos-page .ev-category-hero__description {
+  max-width: 540px;
+  margin-top: 20px;
+  color: rgb(255 255 255 / 86%);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.ev-autos-page .ev-category-eyebrow {
+  color: var(--autos-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* Auto card section */
+.ev-autos-page .ev-vehicle-list {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 100px) clamp(20px, 5vw, 72px);
+}
+
+.ev-autos-page .ev-vehicle-list__heading {
+  margin-bottom: 32px;
+}
+
+.ev-autos-page .ev-vehicle-list__heading h2 {
+  margin: 0;
+  color: var(--autos-text);
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  letter-spacing: -0.05em;
+}
+
+.ev-autos-page .ev-vehicle-list__heading p {
+  color: var(--autos-muted);
+  line-height: 1.7;
+}
+
+.ev-autos-page .ev-vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ev-autos-page .ev-vehicle-card {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 11%);
+  border-radius: 16px;
+  background: var(--autos-card);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 20%);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.ev-autos-page .ev-vehicle-card:hover {
+  transform: translateY(-6px);
+  border-color: rgb(198 255 61 / 55%);
+  box-shadow: 0 22px 48px rgb(0 0 0 / 34%);
+}
+
+.ev-autos-page .ev-vehicle-card__image-wrap {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+  background: #1a211c;
+}
+
+.ev-autos-page .ev-vehicle-card__image-wrap::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 38%));
+  content: "";
+  pointer-events: none;
+}
+
+.ev-autos-page .ev-vehicle-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.ev-autos-page .ev-vehicle-card:hover .ev-vehicle-card__image {
+  transform: scale(1.045);
+}
+
+.ev-autos-page .ev-vehicle-card__category {
+  position: absolute;
+  z-index: 1;
+  top: 15px;
+  left: 15px;
+  padding: 7px 11px;
+  border: 1px solid rgb(198 255 61 / 35%);
+  border-radius: 999px;
+  background: rgb(9 12 10 / 78%);
+  color: var(--autos-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.ev-autos-page .ev-vehicle-card__content {
+  padding: 22px;
+}
+
+.ev-autos-page .ev-vehicle-card__content h3 {
+  margin: 0;
+  color: var(--autos-text);
+  font-size: 1.3rem;
+  letter-spacing: -0.025em;
+}
+
+.ev-autos-page .ev-vehicle-card__description {
+  min-height: 48px;
+  margin: 10px 0 0;
+  color: var(--autos-muted);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.ev-autos-page .ev-vehicle-card__details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 16px 0;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+}
+
+.ev-autos-page .ev-vehicle-card__details div {
+  display: grid;
+  gap: 6px;
+}
+
+.ev-autos-page .ev-vehicle-card__details span {
+  color: #9aa49a;
+  font-size: 0.76rem;
+}
+
+.ev-autos-page .ev-vehicle-card__details strong {
+  color: var(--autos-text);
+  font-size: 0.95rem;
+}
+
+.ev-autos-page .ev-vehicle-card__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  color: var(--autos-text);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.ev-autos-page .ev-vehicle-card__link:hover {
+  color: var(--autos-accent);
+}
+
+.ev-autos-page .ev-category-note {
+  margin-top: 24px;
+  color: #929c91;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .ev-autos-page .ev-vehicle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ev-autos-page .ev-category-hero {
+    min-height: 72vh;
+    padding: 32px 22px 54px;
+  }
+
+  .ev-autos-page .ev-category-hero::after {
+    background: linear-gradient(
+      0deg,
+      rgb(0 0 0 / 82%) 0%,
+      rgb(0 0 0 / 18%) 100%
+    );
+  }
+
+  .ev-autos-page .ev-vehicle-list {
+    padding: 56px 18px;
+  }
+
+  .ev-autos-page .ev-vehicle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ev-autos-page .ev-vehicle-card__image-wrap {
+    height: 240px;
+  }
+
+  .ev-autos-page .ev-vehicle-card__content {
+    padding: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-autos-page .ev-vehicle-card,
+  .ev-autos-page .ev-vehicle-card__image,
+  .ev-autos-page .ev-vehicle-card__link {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   AUTO PAGE - MOBILE RESPONSIVE
+   Video first, content below
+========================================= */
+
+@media (max-width: 600px) {
+
+  /* Main page */
+  .ev-autos-page {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Hero section */
+  .ev-autos-page .ev-category-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    padding: 0;
+    overflow: hidden;
+    background: #080b09;
+  }
+
+  /* Hero video */
+  .ev-autos-page .ev-category-hero video {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    z-index: 0;
+  }
+
+  /* Remove full-section overlay */
+  .ev-autos-page .ev-category-hero::after {
+    display: none;
+  }
+
+  /* Hero content below video */
+  .ev-autos-page .ev-category-hero__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 100%;
+    padding: 25px 20px 32px;
+  }
+
+  .ev-autos-page .ev-category-eyebrow {
+    margin-bottom: 10px;
+    font-size: 10px;
+  }
+
+  .ev-autos-page .ev-category-hero__content h1 {
+    max-width: 100%;
+    font-size: clamp(34px, 10vw, 46px);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+  }
+
+  .ev-autos-page .ev-category-hero__description {
+    max-width: 100%;
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* Vehicle listing */
+  .ev-autos-page .ev-vehicle-list {
+    width: 100%;
+    padding: 45px 16px 55px;
+  }
+
+  .ev-autos-page .ev-vehicle-list__heading {
+    margin-bottom: 22px;
+  }
+
+  .ev-autos-page .ev-vehicle-list__heading h2 {
+    font-size: 30px;
+    line-height: 1.1;
+  }
+
+  .ev-autos-page .ev-vehicle-list__heading p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Vehicle cards */
+  .ev-autos-page .ev-vehicle-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .ev-autos-page .ev-vehicle-card {
+    width: 100%;
+    border-radius: 14px;
+  }
+
+  .ev-autos-page .ev-vehicle-card__image-wrap {
+    height: 220px;
+  }
+
+  .ev-autos-page .ev-vehicle-card__content {
+    padding: 17px;
+  }
+
+  .ev-autos-page .ev-vehicle-card__content h3 {
+    font-size: 21px;
+  }
+
+  .ev-autos-page .ev-vehicle-card__description {
+    min-height: 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .ev-autos-page .ev-vehicle-card__details {
+    gap: 12px;
+    margin-top: 15px;
+    padding: 14px 0;
+  }
+
+  .ev-autos-page .ev-vehicle-card__details strong {
+    font-size: 14px;
+  }
+
+  .ev-autos-page .ev-vehicle-card__link {
+    margin-top: 15px;
+    font-size: 14px;
+  }
+
+  .ev-autos-page .ev-category-note {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .ev-autos-page .ev-category-hero__content {
+    padding: 20px 16px 26px;
+  }
+
+  .ev-autos-page .ev-category-hero__content h1 {
+    font-size: 32px;
+  }
+
+  .ev-autos-page .ev-vehicle-list {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .ev-autos-page .ev-vehicle-card__image-wrap {
+    height: 195px;
+  }
+}
+
+
+/* Fix equal left and right spacing on mobile cards */
+@media (max-width: 600px) {
+  .ev-autos-page .ev-vehicle-list {
+    width: 100%;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .ev-autos-page .ev-vehicle-grid {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .ev-autos-page .ev-vehicle-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .ev-autos-page .ev-vehicle-card__image-wrap {
+    width: 100%;
+  }
+}

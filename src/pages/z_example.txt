@@ -1,0 +1,936 @@
+// import "./Home.css";
+// // import { useEffect, useRef } from "react";
+// // import { useEffect, useRef, useState } from "react";
+// import { useEffect, useRef, useState } from "react";
+// import BikeShowcase from "./components/BikeShowcase";
+// import VehicleCard from "./components/VehicleCard";
+// import Motorcycle360 from "./components/Motorcycle360";
+
+// const vehicles = [
+//   {
+//     id: "electric-bikes",
+//     name: "EV Bikes",
+//     category: "EV Bike",
+//     description: "Electric bikes for your everyday rides.",
+//   },
+//   {
+//     id: "electric-cars",
+//     name: "EV Cars",
+//     category: "EV Car",
+//     description: "Electric cars for comfortable journeys.",
+//   },
+//   {
+//     id: "electric-autos",
+//     name: "EV Autos",
+//     category: "EV Auto",
+//     description: "Electric autos for city travel.",
+//   },
+// ];
+
+// const storyCards = [
+//   {
+//     image: "/images/cards/cards-1.jpg",
+//     alt: "Electric motorcycle in a modern factory",
+//     title: "Electric, by design",
+//     label: "ENGINEERED FOR THE ROAD",
+//     description: "A bold look at the next generation of electric motorcycles.",
+//   },
+//   {
+//     image: "/images/cards/card-2.webp",
+//     alt: "Blue electric motorcycle in a studio",
+//     title: "Power in every detail",
+//     label: "MEET THE NEW RIDE",
+//     description: "Sharp design and electric energy come together.",
+//   },
+//   {
+//     image: "/images/cards/card-3.jpg",
+//     alt: "Rider with a bike on an outdoor trail",
+//     title: "Find your adventure",
+//     label: "MADE TO EXPLORE",
+//     description: "Take the long way and discover somewhere new.",
+//   },
+//   {
+//     image: "/images/cards/card-4.jpg",
+//     alt: "Electric superbike on a bright track",
+//     title: "Performance, redefined",
+//     label: "BUILT TO PUSH FURTHER",
+//     description: "A performance-inspired vision for electric riding.",
+//   },
+//   {
+//     image: "/images/cards/card-5.jpg",
+//     alt: "Electric scooter in a colorful studio",
+//     title: "Your city, your way",
+//     label: "EVERYDAY ELECTRIC",
+//     description: "An electric ride designed for everyday movement.",
+//   },
+//   {
+//     image: "/images/cards/card-6.jpg",
+//     alt: "Rider on a motorcycle outdoors",
+//     title: "Ready for the real world",
+//     label: "RIDE WITH CONFIDENCE",
+//     description: "Electric riding made for life beyond the showroom.",
+//   },
+// ];
+
+// //  VIDEOS
+
+// const evVideos = [
+//   {
+//     title: "Design in motion",
+//     description: "Discover the details behind electric riding.",
+//     src: "/videos/ev-story-1.mp4",
+//   },
+//   {
+//     title: "The electric ride",
+//     description: "See how electric mobility comes to life.",
+//     src: "/videos/ev-story-2.mp4",
+//   },
+// ];
+
+// // function EVVideoSequence() {
+// //   const sectionRef = useRef(null);
+// //   const videoRefs = useRef([]);
+// //   const [sectionVisible, setSectionVisible] = useState(false);
+// //   const [activeVideo, setActiveVideo] = useState(0);
+
+// //   useEffect(() => {
+// //     const section = sectionRef.current;
+// //     if (!section) return;
+
+// //     const observer = new IntersectionObserver(
+// //       ([entry]) => setSectionVisible(entry.isIntersecting),
+// //       { threshold: 0.3 }
+// //     );
+
+// //     observer.observe(section);
+// //     return () => observer.disconnect();
+// //   }, []);
+
+// //   useEffect(() => {
+// //     videoRefs.current.forEach((video, index) => {
+// //       if (!video) return;
+
+// //       if (sectionVisible && index === activeVideo) {
+// //         video.play().catch(() => {
+// //           // The viewer can start playback using the controls.
+// //         });
+// //       } else {
+// //         video.pause();
+// //       }
+// //     });
+// //   }, [activeVideo, sectionVisible]);
+
+// //   function selectVideo(index) {
+// //     setActiveVideo(index);
+// //     videoRefs.current.forEach((video, videoIndex) => {
+// //       if (videoIndex !== index) video?.pause();
+// //     });
+// //   }
+
+// //   return (
+// //     <section
+// //       className="ev-video-section scroll-reveal"
+// //       ref={sectionRef}
+// //     >
+// //       <div className="ev-video-heading">
+// //         <p>EV MOTORS FILMS</p>
+// //         <h2>Electric, in motion.</h2>
+// //       </div>
+
+// //       <div className="ev-video-grid">
+// //         {evVideos.map((video, index) => (
+// //           <article
+// //             className="ev-video-card"
+// //             key={video.src}
+// //           >
+// //             <div className="ev-video-frame">
+// //               <video
+// //                 ref={(element) => {
+// //                   videoRefs.current[index] = element;
+// //                 }}
+// //                 src={video.src}
+// //                 controls
+// //                 muted
+// //                 playsInline
+// //                 preload="metadata"
+// //                 onPlay={() => selectVideo(index)}
+// //                 onEnded={() => {
+// //                   if (index < evVideos.length - 1) {
+// //                     setActiveVideo(index + 1);
+// //                   }
+// //                 }}
+// //               >
+// //                 Your browser does not support video playback.
+// //               </video>
+// //             </div>
+
+// //             <div className="ev-video-copy">
+// //               <span>FILM 0{index + 1}</span>
+// //               <h3>{video.title}</h3>
+// //               <p>{video.description}</p>
+// //             </div>
+// //           </article>
+// //         ))}
+// //       </div>
+// //     </section>
+// //   );
+// // }
+
+// function EVVideoSequence() {
+//   const videoRefs = useRef([]);
+
+//   useEffect(() => {
+//     const videos = videoRefs.current.filter(Boolean);
+
+//     const observer = new IntersectionObserver(
+//       (entries) => {
+//         entries.forEach((entry) => {
+//           const currentVideo = entry.target;
+
+//           if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+//             videos.forEach((video) => {
+//               if (video !== currentVideo) video.pause();
+//             });
+
+//             currentVideo.play().catch(() => {
+//               // The viewer can press play using the video controls.
+//             });
+//           } else {
+//             currentVideo.pause();
+//           }
+//         });
+//       },
+//       { threshold: [0, 0.6] }
+//     );
+
+//     videos.forEach((video) => observer.observe(video));
+//     return () => observer.disconnect();
+//   }, []);
+
+//   return (
+//     <section className="ev-video-section scroll-reveal">
+//       <div className="ev-video-heading">
+//         <p>EV MOTORS FILMS</p>
+//         <h2>Electric, in motion.</h2>
+//       </div>
+
+//       {evVideos.map((video, index) => (
+//         <article
+//           className="ev-video-card scroll-reveal"
+//           key={video.src}
+//           style={{ "--reveal-delay": `${index * 120}ms` }}
+//         >
+//           <div className="ev-video-copy">
+//             <span>FILM 0{index + 1}</span>
+//             <h3>{video.title}</h3>
+//             <p>{video.description}</p>
+//           </div>
+
+//           <div className="ev-video-frame">
+//             <video
+//               ref={(element) => {
+//                 videoRefs.current[index] = element;
+//               }}
+//               src={video.src}
+//               controls
+//               muted
+//               playsInline
+//               preload="metadata"
+//             />
+//           </div>
+//         </article>
+//       ))}
+//     </section>
+//   );
+// }
+
+// function StoryCardsCarousel() {
+//   const trackRef = useRef(null);
+
+//   function moveCards(direction) {
+//     const track = trackRef.current;
+//     const card = track?.querySelector(".product-card");
+
+//     if (!track || !card) return;
+
+//     const gap = parseFloat(getComputedStyle(track).gap) || 0;
+
+//     track.scrollBy({
+//       left: direction * (card.getBoundingClientRect().width + gap),
+//       behavior: "smooth",
+//     });
+//   }
+
+//   return (
+//     <section className="product-carousel scroll-reveal">
+//       <div className="product-carousel-heading">
+//         <div>
+//           <p>EV MOTORS COLLECTION</p>
+//           <h2>Find your next ride.</h2>
+//         </div>
+
+//         <div className="product-carousel-arrows">
+//           <button
+//             type="button"
+//             aria-label="Previous vehicle"
+//             onClick={() => moveCards(-1)}
+//           >
+//             ←
+//           </button>
+
+//           <button
+//             type="button"
+//             aria-label="Next vehicle"
+//             onClick={() => moveCards(1)}
+//           >
+//             →
+//           </button>
+//         </div>
+//       </div>
+
+//       <div className="product-carousel-track" ref={trackRef}>
+//         {storyCards.map((card, index) => (
+//           <article
+//             className="product-card scroll-reveal"
+//             key={card.image}
+//             style={{ "--reveal-delay": `${index * 120}ms` }}
+//           >
+//             <div className="product-card-image">
+//               <img src={card.image} alt={card.alt} loading="lazy" />
+//             </div>
+
+//             <div className="product-card-info">
+//               <span className="product-card-label">{card.label}</span>
+//               <h3>{card.title}</h3>
+//               <p>{card.description}</p>
+
+//               <a href="#electric-bikes" className="product-card-link">
+//                 Explore vehicle <span aria-hidden="true">↗</span>
+//               </a>
+//             </div>
+//           </article>
+//         ))}
+//       </div>
+//     </section>
+//   );
+// }
+
+// const evVideos = [
+//   {
+//     title:"Design in motion",
+//     description: "Discover the details behind electric riding.",
+//     src: "/videos/ev-story-1.mp4",
+//   },
+//   {
+//     title: "The electric ride",
+//     description: "See how electric mobility comes to life.",
+//     src: "/videos/ev-story-2.mp4",
+//   },
+// ];
+
+
+
+// function Home() {
+//   const page = new URLSearchParams(window.location.search).get("page");
+
+//   useEffect(() => {
+//     const elements = document.querySelectorAll(".scroll-reveal");
+
+//     if (!("IntersectionObserver" in window)) {
+//       elements.forEach((element) => element.classList.add("is-visible"));
+//       return;
+//     }
+
+//     const observer = new IntersectionObserver(
+//       (entries) => {
+//         entries.forEach((entry) => {
+//           if (entry.isIntersecting) {
+//             entry.target.classList.add("is-visible");
+//             observer.unobserve(entry.target);
+//           }
+//         });
+//       },
+//       {
+//         threshold: 0.12,
+//         rootMargin: "0px 0px -40px 0px",
+//       }
+//     );
+
+//     elements.forEach((element) => {
+//       element.classList.add("will-reveal");
+//       observer.observe(element);
+//     });
+
+//     return () => observer.disconnect();
+//   }, [page]);
+
+//   if (page === "motorcycle360") {
+//     return (
+//       <main>
+//         <a className="configure-button" href="/">
+//           ← Back to EV Motors
+//         </a>
+//         <Motorcycle360 />
+//       </main>
+//     );
+//   }
+
+//   return (
+//     <main>
+//       <section id="home" className="hero hero-image">
+//         <div id="explore" className="hero-image-content">
+//           <p className="hero-eyebrow">EV MOTORS · ELECTRIC MOBILITY</p>
+//           <h1>Ride the next evolution.</h1>
+//           <p className="hero-description">
+//             Discover electric motorcycles designed to move you forward.
+//           </p>
+//           <a className="hero-button" href="#electric-bikes">
+//             Explore motorcycles <span aria-hidden="true">↗</span>
+//           </a>
+//         </div>
+//       </section>
+
+
+//       <EVVideoSequence />
+
+//       <StoryCardsCarousel />
+
+
+// function EVVideoSequence() {
+//   const sectionRef = useRef(null);
+//   const videoRef = useRef(null);
+//   const [activeIndex, setActiveIndex] = useState(0);
+//   const [isInView, setIsInView] = useState(false);
+
+//   useEffect(() => {
+//     const section = sectionRef.current;
+//     if (!section) return;
+
+//     const observer = new IntersectionObserver(
+//       ([entry]) => setIsInView(entry.isIntersecting),
+//       { threshold: 0.25 }
+//     );
+
+//     observer.observe(section);
+//     return () => observer.disconnect();
+//   }, []);
+
+//   useEffect(() => {
+//     const video = videoRef.current;
+//     if (!video) return;
+
+//     if (isInView) {
+//       video.play().catch(() => {
+//         // If autoplay is blocked, use the play control on the video.
+//       });
+//     } else {
+//       video.pause();
+//     }
+
+//     return () => video.pause();
+//   }, [activeIndex, isInView]);
+
+//   function changeVideo(direction) {
+//     videoRef.current?.pause();
+
+//     setActiveIndex((currentIndex) => {
+//       return (currentIndex + direction + evVideos.length) % evVideos.length;
+//     })
+//   }
+
+//   const currentVideo = evVideos[activeIndex];
+
+//   return (
+//     <section
+//       className="ev-video-section scroll-reveal"
+//       ref={sectionRef}
+//     >
+//       <div className="ev-video-heading">
+//         <p>EV MOTORS FILMS</p>
+//         <h2>Electric, in motion.</h2>
+//       </div>
+
+//       <article className="ev-video-card">
+//         <div className="ev-video-frame">
+//           <video
+//             key={currentVideo.src}
+//             ref={videoRef}
+//             src={currentVideo.src}
+//             controls
+//             muted
+//             playsInline
+//             preload="metadata"
+//           >
+//             Your browser does not support video playback.
+//           </video>
+//         </div>
+
+//         <div className="ev-video-details">
+//           <div>
+//             <span className="ev-video-label">
+//               FILM 0{activeIndex + 1} / 0{evVideos.length}
+//             </span>
+//             <h3>{currentVideo.title}</h3>
+//             <p>{currentVideo.description}</p>
+//           </div>
+
+//           <div className="ev-video-buttons">
+//             <button type="button" onClick={() => changeVideo(-1)}>
+//               ← Previous
+//             </button>
+//             <button type="button" onClick={() => changeVideo(1)}>
+//               Next video →
+//             </button>
+//           </div>
+//         </div>
+//       </article>
+//     </section>
+//   );
+// }
+
+
+
+
+//       {vehicles.map((vehicle) => (
+//         <section
+//           id={vehicle.id}
+//           className="vehicle-section scroll-reveal"
+//           key={vehicle.id}
+//         >
+//           <h2>{vehicle.name}</h2>
+
+//           {vehicle.id === "electric-bikes" ? (
+//             <>
+//               <BikeShowcase />
+//               <a className="configure-button" href="?page=motorcycle360">
+//                 Configure Now ↗
+//               </a>
+//             </>
+//           ) : (
+//             <VehicleCard
+//               category={vehicle.category}
+//               name={vehicle.name}
+//               description={vehicle.description}
+//             />
+//           )}
+//         </section>
+//       ))}
+
+//       <section id="service" className="vehicle-section scroll-reveal">
+//         <h2>Service</h2>
+//         <p>Support and care for your electric vehicle.</p>
+//       </section>
+
+//       <section id="ride" className="vehicle-section scroll-reveal">
+//         <h2>Ride</h2>
+//         <p>Discover a smoother way to travel every day.</p>
+//       </section>
+
+//       <section id="motoculture" className="vehicle-section scroll-reveal">
+//         <h2>Motoculture</h2>
+//         <p>Meet the people and ideas moving electric mobility forward.</p>
+//       </section>
+//     </main>
+//   );
+// }
+
+// export default Home;
+
+// --------------------------------------------------------------
+
+// import "./Home.css";
+// import { useEffect, useRef, useState } from "react";
+// import BikeShowcase from "./components/BikeShowcase";
+// import VehicleCard from "./components/VehicleCard";
+// import Motorcycle360 from "./components/Motorcycle360";
+// import BikeFeature from "./components/BikeFeature";
+// import AwardsSection from "./components/AwardsSection";
+
+// const vehicles = [
+//   {
+//     id: "electric-bikes",
+//     name: "EV Bikes",
+//     category: "EV Bike",
+//     description: "Electric bikes for your everyday rides.",
+//   },
+//   {
+//     id: "electric-cars",
+//     name: "EV Cars",
+//     category: "EV Car",
+//     description: "Electric cars for comfortable journeys.",
+//   },
+//   {
+//     id: "electric-autos",
+//     name: "EV Autos",
+//     category: "EV Auto",
+//     description: "Electric autos for city travel.",
+//   },
+// ];
+
+// const storyCards = [
+//   {
+//     image: "/images/cards/cards-1.jpg",
+//     alt: "Electric motorcycle in a modern factory",
+//     title: "Electric, by design",
+//     label: "ENGINEERED FOR THE ROAD",
+//     description: "A bold look at the next generation of electric motorcycles.",
+//   },
+//   {
+//     image: "/images/cards/card-2.webp",
+//     alt: "Blue electric motorcycle in a studio",
+//     title: "Power in every detail",
+//     label: "MEET THE NEW RIDE",
+//     description: "Sharp design and electric energy come together.",
+//   },
+//   {
+//     image: "/images/cards/card-3.jpg",
+//     alt: "Rider with a bike on an outdoor trail",
+//     title: "Find your adventure",
+//     label: "MADE TO EXPLORE",
+//     description: "Take the long way and discover somewhere new.",
+//   },
+//   {
+//     image: "/images/cards/card-4.jpg",
+//     alt: "Electric superbike on a bright track",
+//     title: "Performance, redefined",
+//     label: "BUILT TO PUSH FURTHER",
+//     description: "A performance-inspired vision for electric riding.",
+//   },
+//   {
+//     image: "/images/cards/card-5.jpg",
+//     alt: "Electric scooter in a colorful studio",
+//     title: "Your city, your way",
+//     label: "EVERYDAY ELECTRIC",
+//     description: "An electric ride designed for everyday movement.",
+//   },
+//   {
+//     image: "/images/cards/card-6.jpg",
+//     alt: "Rider on a motorcycle outdoors",
+//     title: "Ready for the real world",
+//     label: "RIDE WITH CONFIDENCE",
+//     description: "Electric riding made for life beyond the showroom.",
+//   },
+// ];
+
+// const evVideos = [
+//   {
+//     title: "Design in motion",
+//     description: "Discover the details behind electric riding.",
+//     src: "/videos/ev-story-1.mp4",
+//   },
+//   {
+//     title: "The electric ride",
+//     description: "See how electric mobility comes to life.",
+//     src: "/videos/ev-story-2.mp4",
+//   },
+// ];
+
+// function StoryCardsCarousel() {
+//   const trackRef = useRef(null);
+
+//   function moveCards(direction) {
+//     const track = trackRef.current;
+//     const card = track?.querySelector(".product-card");
+
+//     if (!track || !card) return;
+
+//     const gap = parseFloat(getComputedStyle(track).gap) || 0;
+
+//     track.scrollBy({
+//       left: direction * (card.getBoundingClientRect().width + gap),
+//       behavior: "smooth",
+//     });
+//   }
+
+//   return (
+//     <section className="product-carousel scroll-reveal">
+//       <div className="product-carousel-heading">
+//         <div>
+//           <p>EV MOTORS COLLECTION</p>
+//           <h2>Find your next ride.</h2>
+//         </div>
+
+//         <div className="product-carousel-arrows">
+//           <button
+//             type="button"
+//             aria-label="Previous vehicle"
+//             onClick={() => moveCards(-1)}
+//           >
+//             ←
+//           </button>
+
+//           <button
+//             type="button"
+//             aria-label="Next vehicle"
+//             onClick={() => moveCards(1)}
+//           >
+//             →
+//           </button>
+//         </div>
+//       </div>
+
+//       <div className="product-carousel-track" ref={trackRef}>
+//         {storyCards.map((card, index) => (
+//           <article
+//             className="product-card scroll-reveal"
+//             key={card.image}
+//             style={{ "--reveal-delay": `${index * 120}ms` }}
+//           >
+//             <div className="product-card-image">
+//               <img src={card.image} alt={card.alt} loading="lazy" />
+//             </div>
+
+//             <div className="product-card-info">
+//               <span className="product-card-label">{card.label}</span>
+//               <h3>{card.title}</h3>
+//               <p>{card.description}</p>
+
+//               <a href="#electric-bikes" className="product-card-link">
+//                 Explore vehicle <span aria-hidden="true">↗</span>
+//               </a>
+//             </div>
+//           </article>
+//         ))}
+//       </div>
+//     </section>
+//   );
+// }
+
+// function EVVideoSequence() {
+//   const sectionRef = useRef(null);
+//   const videoRef = useRef(null);
+//   const [activeIndex, setActiveIndex] = useState(0);
+//   const [isInView, setIsInView] = useState(false);
+
+//   useEffect(() => {
+//     const section = sectionRef.current;
+//     if (!section) return;
+
+//     const observer = new IntersectionObserver(
+//       ([entry]) => setIsInView(entry.isIntersecting),
+//       { threshold: 0.25 }
+//     );
+
+//     observer.observe(section);
+//     return () => observer.disconnect();
+//   }, []);
+
+//   useEffect(() => {
+//     const video = videoRef.current;
+//     if (!video) return;
+
+//     if (isInView) {
+//       video.play().catch(() => {
+//         // If autoplay is blocked, use the video controls to start playback.
+//       });
+//     } else {
+//       video.pause();
+//     }
+
+//     return () => video.pause();
+//   }, [activeIndex, isInView]);
+
+//   function changeVideo(direction) {
+//     videoRef.current?.pause();
+
+//     setActiveIndex((currentIndex) => {
+//       return (currentIndex + direction + evVideos.length) % evVideos.length;
+//     });
+//   }
+
+//   const currentVideo = evVideos[activeIndex];
+
+//   return (
+//     <section
+//       className="ev-video-section scroll-reveal"
+//       ref={sectionRef}
+//     >
+//       <div className="ev-video-heading">
+//         <p>EV MOTORS FILMS</p>
+//         <h2>Electric, in motion.</h2>
+//       </div>
+
+//       <article className="ev-video-card">
+//         <div className="ev-video-frame">
+//           <video
+//             key={currentVideo.src}
+//             ref={videoRef}
+//             src={currentVideo.src}
+//             controls
+//             muted
+//             playsInline
+//             preload="metadata"
+//           >
+//             Your browser does not support video playback.
+//           </video>
+//         </div>
+
+//         <div className="ev-video-details">
+//           <div>
+//             <span className="ev-video-label">
+//               FILM 0{activeIndex + 1} / 0{evVideos.length}
+//             </span>
+//             <h3>{currentVideo.title}</h3>
+//             <p>{currentVideo.description}</p>
+//           </div>
+
+//           <div className="ev-video-buttons">
+//             <button type="button" onClick={() => changeVideo(-1)}>
+//               ← Previous
+//             </button>
+//             <button type="button" onClick={() => changeVideo(1)}>
+//               Next video →
+//             </button>
+//           </div>
+//         </div>
+//       </article>
+//     </section>
+//   );
+// }
+
+// // --------------------------------------------------------------------------
+// // left to right pics
+
+// const fastChargeDetails = [
+//   "The battery charged from 10% to 50% in just five minutes.",
+//   "It reached 70% in a little over nine minutes and 80% in about 12 minutes.",
+//   "Even more surprising, this was achieved using an air-cooled setup instead of the liquid cooling systems typically required for high-speed charging in larger electric vehicles.",
+// ];
+
+// const mantisDetails = [
+//   "Unleash your inner stealth predator with the Urban Black Mantis, the first color variant of Orxa Energies' groundbreaking electric bike.",
+//   "Designed for riders who appreciate subtlety and minimalism, it blends seamlessly into city roads, letting your skills and the bike's performance take center stage.",
+// ];
+
+
+
+// function Home() {
+//   const page = new URLSearchParams(window.location.search).get("page");
+
+//   useEffect(() => {
+//     const elements = document.querySelectorAll(".scroll-reveal");
+
+//     if (!("IntersectionObserver" in window)) {
+//       elements.forEach((element) => element.classList.add("is-visible"));
+//       return;
+//     }
+
+//     const observer = new IntersectionObserver(
+//       (entries) => {
+//         entries.forEach((entry) => {
+//           if (entry.isIntersecting) {
+//             entry.target.classList.add("is-visible");
+//             observer.unobserve(entry.target);
+//           }
+//         });
+//       },
+//       {
+//         threshold: 0.12,
+//         rootMargin: "0px 0px -40px 0px",
+//       }
+//     );
+
+//     elements.forEach((element) => {
+//       element.classList.add("will-reveal");
+//       observer.observe(element);
+//     });
+
+//     return () => observer.disconnect();
+//   }, [page]);
+
+//   if (page === "motorcycle360") {
+//     return (
+//       <main>
+//         <a className="configure-button" href="/">
+//           ← Back to EV Motors
+//         </a>
+//         <Motorcycle360 />
+//       </main>
+//     );
+//   }
+
+//   return (
+//     <main>
+//       <section id="home" className="hero hero-image">
+//         <div id="explore" className="hero-image-content">
+//           <p className="hero-eyebrow">EV MOTORS · ELECTRIC MOBILITY</p>
+//           <h1>Ride the next evolution.</h1>
+//           <p className="hero-description">
+//             Discover electric motorcycles designed to move you forward.
+//           </p>
+//           <a className="hero-button" href="#electric-bikes">
+//             Explore motorcycles <span aria-hidden="true">↗</span>
+//           </a>
+//         </div>
+//       </section>
+
+//       <StoryCardsCarousel />
+//       <EVVideoSequence />
+//       <AwardsSection/>
+//       {/* <BikeFeature /> */}
+//       <BikeFeature
+//         direction="left"
+//         imageSrc="/images/fast-charge-bike.jpg"
+//         heading="Five-Minute Charging Breakthrough"
+//         details={fastChargeDetails}
+//       />
+
+//       <BikeFeature
+//         direction="right"
+//         imageSrc="/images/second-bike.jpg"
+//         heading="Urban Black Mantis"
+//         details={mantisDetails}
+//       />
+
+//       {vehicles.map((vehicle) => (
+//         <section
+//           id={vehicle.id}
+//           className="vehicle-section scroll-reveal"
+//           key={vehicle.id}
+//         >
+//           <h2>{vehicle.name}</h2>
+
+//           {vehicle.id === "electric-bikes" ? (
+//             <>
+//               <BikeShowcase />
+//               <a className="configure-button" href="?page=motorcycle360">
+//                 Configure Now ↗
+//               </a>
+//             </>
+//           ) : (
+//             <VehicleCard
+//               category={vehicle.category}
+//               name={vehicle.name}
+//               description={vehicle.description}
+//             />
+//           )}
+//         </section>
+//       ))}
+
+
+//       <section id="service" className="vehicle-section scroll-reveal">
+//         <h2>Service</h2>
+//         <p>Support and care for your electric vehicle.</p>
+//       </section>
+
+//       <section id="ride" className="vehicle-section scroll-reveal">
+//         <h2>Ride</h2>
+//         <p>Discover a smoother way to travel every day.</p>
+//       </section>
+
+//       <section id="motoculture" className="vehicle-section scroll-reveal">
+//         <h2>Motoculture</h2>
+//         <p>Meet the people and ideas moving electric mobility forward.</p>
+//       </section>
+//     </main>
+//   );
+// }
+
+// export default Home;
+
+
+-------------------------------- HOME ----------------------------------------
+
+
+
+

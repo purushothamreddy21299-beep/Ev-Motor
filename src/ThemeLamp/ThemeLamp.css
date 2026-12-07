@@ -1,0 +1,252 @@
+
+/* ========================================
+   THEME LAMP - MAIN CONTAINER
+======================================== */
+
+.theme-lamp {
+    position: fixed;
+    top: 0;
+    right: 35px;
+    z-index: 99999;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    width: 75px;
+  
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  
+  /* ========================================
+     PULL CORD
+  ======================================== */
+  
+  .lamp-cord {
+    width: 2px;
+    height: 110px;
+  
+    background: linear-gradient(
+      to bottom,
+      #999,
+      #444
+    );
+  
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+  
+    transition: height 0.12s ease;
+  }
+  
+  /* ========================================
+     LAMP BUTTON
+  ======================================== */
+  
+  .lamp-bulb {
+    position: relative;
+  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  
+    width: 55px;
+    height: 65px;
+  
+    margin-top: -2px;
+    padding: 0;
+  
+    border: none;
+    border-radius: 50% 50% 45% 45%;
+  
+    background: transparent;
+  
+    cursor: grab;
+    touch-action: none;
+    pointer-events: auto;
+  
+    filter: drop-shadow(0 0 12px rgba(255, 211, 91, 0.7));
+  
+    transition: filter 0.3s ease;
+  }
+  
+  .lamp-bulb:active {
+    cursor: grabbing;
+  }
+  
+  /* ========================================
+     BULB GLASS
+  ======================================== */
+  
+  .bulb-glass {
+    position: relative;
+    z-index: 2;
+  
+    font-size: 43px;
+    line-height: 1;
+  
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+  }
+  
+  /* ========================================
+     LIGHT GLOW
+  ======================================== */
+  
+  .bulb-glow {
+    position: absolute;
+  
+    width: 55px;
+    height: 55px;
+  
+    border-radius: 50%;
+  
+    background: #ffe69a;
+  
+    filter: blur(22px);
+    opacity: 0.7;
+  
+    transition:
+      background 0.4s ease,
+      opacity 0.4s ease;
+  }
+  
+  .lamp-bulb.normal .bulb-glow {
+    background: #ffe69a;
+    opacity: 0.7;
+  }
+  
+  .lamp-bulb.dark .bulb-glow {
+    background: #c8f169;
+    opacity: 0.9;
+  }
+  
+  .lamp-bulb.light .bulb-glow {
+    background: #fff4b0;
+    opacity: 1;
+  }
+  
+  /* ========================================
+     LAMP HINT
+  ======================================== */
+  
+  .lamp-hint {
+    margin-top: 8px;
+    padding: 6px 10px;
+  
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+  
+    background: var(--card-bg);
+    color: var(--text-color);
+  
+    font-size: 10px;
+    white-space: nowrap;
+  
+    opacity: 0;
+  
+    transition:
+      opacity 0.3s ease,
+      background 0.4s ease,
+      color 0.4s ease;
+  
+    pointer-events: none;
+  }
+  
+  .theme-lamp:hover .lamp-hint,
+  .theme-lamp.is-dragging .lamp-hint {
+    opacity: 1;
+  }
+  
+  /* ========================================
+     TABLET
+  ======================================== */
+  
+  @media (max-width: 900px) {
+    .theme-lamp {
+      right: 20px;
+      transform: scale(0.9);
+      transform-origin: top right;
+    }
+  
+    .lamp-cord {
+      height: 90px;
+    }
+  }
+  
+  /* ========================================
+     MOBILE
+  ======================================== */
+  
+  @media (max-width: 600px) {
+    .theme-lamp {
+      top: 0;
+      right: 10px;
+  
+      width: 60px;
+  
+      transform: scale(0.82);
+      transform-origin: top right;
+    }
+  
+    .lamp-cord {
+      height: 75px;
+      width: 2px;
+    }
+  
+    .lamp-bulb {
+      width: 52px;
+      height: 58px;
+  
+      min-width: 44px;
+      min-height: 44px;
+    }
+  
+    .bulb-glass {
+      font-size: 39px;
+    }
+  
+    .bulb-glow {
+      width: 48px;
+      height: 48px;
+  
+      filter: blur(19px);
+    }
+  
+    .lamp-hint {
+      margin-top: 5px;
+      padding: 5px 8px;
+      font-size: 9px;
+    }
+  }
+  
+  /* ========================================
+     SMALL MOBILE
+  ======================================== */
+  
+  @media (max-width: 380px) {
+    .theme-lamp {
+      right: 6px;
+      transform: scale(0.75);
+      transform-origin: top right;
+    }
+  
+    .lamp-cord {
+      height: 65px;
+    }
+  }
+  
+  /* ========================================
+     ACCESSIBILITY
+  ======================================== */
+  
+  @media (prefers-reduced-motion: reduce) {
+    .lamp-cord,
+    .lamp-bulb,
+    .bulb-glow,
+    .lamp-hint {
+      transition: none;
+    }
+  }
+  
